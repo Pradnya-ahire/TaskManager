@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskManager</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/theme-specific.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>TaskManager</h1>
+      <div class="auth">
+        <button id="btnToggleTheme" class="btn btn-ghost" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="container">
+    <section class="card auth-layout" id="authCard">
+      <div class="auth-columns">
+        <div class="auth-col">
+          <h2>Create account</h2>
+          <form id="registerForm" class="form">
+            <label>Username</label>
+            <input name="username" required autocomplete="username" />
+            <label>Password</label>
+            <input name="password" type="password" required autocomplete="new-password" />
+            <button class="btn btn-primary" type="submit">Register</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <h2>Login</h2>
+          <form id="loginForm" class="form">
+
+        <label>Username</label>
+        <input name="username" required autocomplete="username" />
+        <label>Password</label>
+        <input name="password" type="password" required autocomplete="current-password" />
+        <button class="btn btn-primary" type="submit">Login</button>
+        <p class="hint">This app uses HTTP Basic auth. Your browser will send credentials automatically after login.</p>
+      </form>
+      </div>
+    </div>
+    </section>
+
+
+    <section class="grid" id="taskApp" style="display:none;">
+      <div class="card">
+        <h2>New / Update Task</h2>
+        <form id="taskForm" class="form">
+          <input type="hidden" id="taskId" />
+          <label>Title</label>
+          <input name="title" id="title" required />
+          <label>Description</label>
+          <textarea name="description" id="description" rows="3"></textarea>
+          <label>Status</label>
+          <select name="status" id="status">
+            <option value="TODO">TODO</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="DONE">DONE</option>
+          </select>
+          <label>Due Date</label>
+          <input type="date" name="dueDate" id="dueDate" />
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <button class="btn btn-ghost" type="button" id="btnCancelEdit">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Your Tasks</h2>
+        <div class="toolbar">
+          <button class="btn" id="btnRefresh">Refresh</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+
+

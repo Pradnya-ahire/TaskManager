@@ -1,0 +1,47 @@
+/* Auth screen separated styling so login/register stays distinct */
+#authCard {
+  overflow: hidden;
+}
+
+.auth-layout {
+  position: relative;
+}
+
+.auth-layout::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(600px 260px at 20% 0%, rgba(79, 140, 255, 0.35), transparent),
+              radial-gradient(600px 260px at 90% 10%, rgba(255, 92, 122, 0.22), transparent);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.auth-columns {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 800px) {
+  .auth-columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.auth-col {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Make the divider look better on mobile */
+.auth-layout .divider {
+  margin: 0;
+  height: 1px;
+  background: var(--border);
+}
+
